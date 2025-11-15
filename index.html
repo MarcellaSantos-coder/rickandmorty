@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rick and Morty</title>
+    <link rel="stylesheet" href="style.css">
+
+</head>
+<body>
+
+<div class="container"></div>
+
+<script>
+    
+    fetch('https://rickandmortyapi.com/api/character', {
+        method: 'GET'
+    })
+    .then(response => response.json())
+    .then(function(json) {
+
+        var container = document.querySelector('.container');
+
+        
+        json.results.map(function(result) {
+            container.innerHTML += `
+                <div class="card">
+                    <img src="${result.image}" alt="${result.name}">
+                    <h3>${result.name}</h3>
+                    <p>${result.status} - ${result.species}</p>
+                    <i class="heart">♡</i>
+                </div>
+            `;
+        });
+
+    })
+    .catch(function(error) {
+        console.error('Erro ao carregar API:', error);
+    });       
+        
+
+    </script>
+    
+</body>
+</html>
